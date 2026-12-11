@@ -1,5 +1,5 @@
 kcp_version: "0.26"
-updated: "2026-06-20"
+updated: "2026-12-11"
 language: en
 license: "Apache-2.0"
 indexing: private
@@ -14,7 +14,7 @@ not_for: []
 
 id: Whydah-StatisticsDashboard
 name: Whydah Statistics Dashboard
-version: 2.31.24-SNAPSHOT
+version: 2.31.71-SNAPSHOT
 description: |
   Web dashboard for visualising Whydah platform usage statistics. Displays
   login counts, active sessions, and authentication trends sourced from the
@@ -33,6 +33,69 @@ units:
     name: Statistics Service Client
     type: component
     description: HTTP client for fetching aggregated data from the Whydah Statistics Service.
+
+  # Claude Code agent skills (kind: skill, per KCP SPEC §4.1) — one per topic under .claude/skills/.
+  # Each `path` points at the skill's SKILL.md; the one-line description is that skill's trigger condition.
+  - id: whydah-statisticsdashboard-accesstoken-auth
+    name: AccessToken Auth
+    type: skill
+    description: The bespoke accessToken gate on /status and /env — query-param-vs-Referer fallback, case-sensitivity asymmetry, and the 404-vs-401 inconsistency between endpoints.
+    path: .claude/skills/whydah-statisticsdashboard-accesstoken-auth/SKILL.md
+  - id: whydah-statisticsdashboard-environment-branding
+    name: Environment Branding
+    type: skill
+    description: How environment_config.json white-labels a deployment across the Nuxt build-time favicon, the Java backend's static /favicon.ico route, and the runtime /env API.
+    path: .claude/skills/whydah-statisticsdashboard-environment-branding/SKILL.md
+  - id: whydah-statisticsdashboard-frontend-build-pipeline
+    name: Frontend Build Pipeline
+    type: skill
+    description: How the root pom.xml's frontend-maven-plugin drives the Nuxt SPA build (Node install, npm installs, npm run generate) and why Main.java's static routes depend on its dist/ output.
+    path: .claude/skills/whydah-statisticsdashboard-frontend-build-pipeline/SKILL.md
+  - id: whydah-statisticsdashboard-helidon-routing-statics
+    name: Helidon Routing and Statics
+    type: skill
+    description: Main.java's Helidon 2.x WebServer wiring — CORS, static-mount registration order, contextPath handling, and GlobalExceptionHandler's 404-to-SPA redirect.
+    path: .claude/skills/whydah-statisticsdashboard-helidon-routing-statics/SKILL.md
+  - id: whydah-statisticsdashboard-netty-cve-pin-and-release
+    name: Netty CVE Pin and Release
+    type: skill
+    description: The pinned io.netty:netty-bom override in pom.xml, the knowledge.yaml-triggered sign-kcp.yml workflow, and the maven-release-plugin tag format.
+    path: .claude/skills/whydah-statisticsdashboard-netty-cve-pin-and-release/SKILL.md
+  - id: whydah-statisticsdashboard-nuxt3-vuex-spa
+    name: Nuxt4 Vuex4 SPA
+    type: skill
+    description: The Nuxt 4 + Vuex 4 SPA runtime under src/main/resources/nuxt-spa — the Crud mixin, store/api.js, nitro.devProxy, and the nuxt-highcharts global component.
+    path: .claude/skills/whydah-statisticsdashboard-nuxt3-vuex-spa/SKILL.md
+  - id: whydah-statisticsdashboard-persistence-and-restart
+    name: Persistence and Restart
+    type: skill
+    description: How StatusService persists daily stats to data/dailyStatusMap.json and which in-memory caches do or do not survive a JVM restart.
+    path: .claude/skills/whydah-statisticsdashboard-persistence-and-restart/SKILL.md
+  - id: whydah-statisticsdashboard-polling-and-rollup
+    name: Polling and Rollup
+    type: skill
+    description: StatusService's bounded incremental polling against the Statistics Service and how polled activity rolls up into daily/hourly structures.
+    path: .claude/skills/whydah-statisticsdashboard-polling-and-rollup/SKILL.md
+  - id: whydah-statisticsdashboard-session-dedup-caching
+    name: Session Dedup Caching
+    type: skill
+    description: The UserSessionStatusCache dedup-by-synthetic-key pattern and the ssolwaadmin/useradmin exclusion filter in StatusService, including where it's silently not applied.
+    path: .claude/skills/whydah-statisticsdashboard-session-dedup-caching/SKILL.md
+  - id: whydah-statisticsdashboard-slack-alerting
+    name: Slack Alerting
+    type: skill
+    description: The NotificationService/SlackNotificationClient alerting subsystem — alarm/warning state maps, re-notify suppression, file-backed state under ./logs/, and the throttled Slack-send queue.
+    path: .claude/skills/whydah-statisticsdashboard-slack-alerting/SKILL.md
+  - id: whydah-statisticsdashboard-timezone-date-keys
+    name: Timezone Date Keys
+    type: skill
+    description: The two independent Europe/Oslo ZoneId sources, the yyyy-MM-dd(:HH) string keys for rollup maps, and day-boundary reset/backfill logic.
+    path: .claude/skills/whydah-statisticsdashboard-timezone-date-keys/SKILL.md
+  - id: whydah-statisticsdashboard-upstream-integration-contract
+    name: Upstream Integration Contract
+    type: skill
+    description: The exact field-name contract StatusService depends on from the UIB and STS health endpoints, and the uncaught-exception risk when a field is missing.
+    path: .claude/skills/whydah-statisticsdashboard-upstream-integration-contract/SKILL.md
 
 # Serving Endpoint Binding (KCP SPEC v0.26 §3.12): authoritative manifest URL
 # and authorized MCP representative. Ignored by pre-0.26 verifiers.
